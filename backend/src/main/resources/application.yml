@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/seckill_ticket?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: root123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+seckill:
+  stock-key: "seckill:ticket:stock"
+  total-stock: 1000
+  sale-start-hour: 10
+
+attractions:
+  list:
+    - code: "cable-car"
+      name: "山顶缆车"
+      max-capacity: 200
+      description: "登顶观光缆车，单次限乘200人"
+    - code: "museum"
+      name: "景区博物馆"
+      max-capacity: 500
+      description: "历史文化展厅，最大承载500人"
+    - code: "glass-bridge"
+      name: "玻璃栈道"
+      max-capacity: 150
+      description: "悬崖玻璃观景栈道，限流150人"
+    - code: "waterfall"
+      name: "瀑布观景台"
+      max-capacity: 300
+      description: "天然瀑布观赏区，承载300人"
+    - code: "temple"
+      name: "古寺禅院"
+      max-capacity: 400
+      description: "千年古刹，最大承载400人"
